@@ -30,7 +30,7 @@ struct ImageProcessorSettingsScreen: View {
                 description: String(localized: "imageProcessingDescription"))
 
             if service.processors.isEmpty {
-                ContentUnavailableView(
+                EmptyStateView(
                     "imageProcessorEmptyTitle", systemImage: "photo.on.rectangle.angled",
                     description: Text("imageProcessorEmptyDescription"))
             } else {

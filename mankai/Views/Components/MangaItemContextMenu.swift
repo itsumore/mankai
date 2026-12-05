@@ -131,17 +131,17 @@ struct MangaItemContextMenu: ViewModifier {
 
                 Section {
                     if supportsDownload {
-                        Button("download", systemImage: "arrow.down") { open(.download) }
+                        IconButton("download", systemImage: "arrow.down") { open(.download) }
                             .disabled(!canDownload)
                     }
 
                     if supportsShare {
-                        Button("share", systemImage: "square.and.arrow.up") { open(.share) }
+                        IconButton("share", systemImage: "square.and.arrow.up") { open(.share) }
                             .disabled(!canShare)
                     }
 
                     if supportsEdit {
-                        Button("edit", systemImage: "pencil") { open(.edit) }.disabled(!canEdit)
+                        IconButton("edit", systemImage: "pencil") { open(.edit) }.disabled(!canEdit)
                     }
 
                     if plugin is any Browsable {
@@ -157,7 +157,7 @@ struct MangaItemContextMenu: ViewModifier {
                 }
 
                 Section {
-                    Button("removeRecords", systemImage: "clock.badge.xmark", role: .destructive) {
+                    IconButton("removeRecords", systemImage: "clock.badge.xmark", role: .destructive) {
                         guard let manga else { return }
                         perform {
                             _ = try await ProgressService.shared.remove(
@@ -168,7 +168,7 @@ struct MangaItemContextMenu: ViewModifier {
                     .disabled(manga == nil || menuProgress == nil)
 
                     if supportsDelete {
-                        Button("delete", systemImage: "trash", role: .destructive) { open(.delete) }
+                        IconButton("delete", systemImage: "trash", role: .destructive) { open(.delete) }
                             .disabled(!canDelete)
                     }
                 }
@@ -235,7 +235,7 @@ struct MangaItemContextMenu: ViewModifier {
         }
         .onReceive(plugin.objectWillChange) { detailedManga = nil }
         .onAppear(perform: refreshRecords)
-        .onChange(of: recordKey) {
+        .onValueChange(of: recordKey) {
             detailedManga = nil
             downloadManga = nil
             refreshRecords()

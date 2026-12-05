@@ -114,7 +114,7 @@ struct MainScreen: View {
 
             handleMankaiURLs([url])
         }
-        .onChange(of: scenePhase, initial: true) { _, newPhase in
+        .onValueChange(of: scenePhase, initial: true) { _, newPhase in
             guard newPhase == .active else { return }
             guard checkClipboard else { return }
 

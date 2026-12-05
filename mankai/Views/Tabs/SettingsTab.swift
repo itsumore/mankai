@@ -95,7 +95,7 @@ struct SettingsTab: View {
                 }
             }
         }
-        .onChange(of: requestedDestination, initial: true) { _, destination in
+        .onValueChange(of: requestedDestination, initial: true) { _, destination in
             guard let destination else { return }
             path = [destination]
             requestedDestination = nil

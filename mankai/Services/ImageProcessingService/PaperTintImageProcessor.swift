@@ -109,10 +109,13 @@ final class PaperTintImageProcessor: ImageProcessor, @unchecked Sendable {
         }
 
         // Scale RGB in the pipeline's linear working space.
-        let tint = paperColor.resolve(in: EnvironmentValues())
-        let red = 1 + CGFloat(strength) * (CGFloat(tint.linearRed) - 1)
-        let green = 1 + CGFloat(strength) * (CGFloat(tint.linearGreen) - 1)
-        let blue = 1 + CGFloat(strength) * (CGFloat(tint.linearBlue) - 1)
+        guard let linearRGB = CGColorSpace(name: CGColorSpace.linearSRGB),
+            let tint = UIColor(paperColor).cgColor.converted(to: linearRGB, intent: .defaultIntent, options: nil)?.components,
+            tint.count >= 3
+        else { throw MankaiErrorCode.imageProcessingInvalidConfiguration.makeError() }
+        let red = 1 + CGFloat(strength) * (tint[0] - 1)
+        let green = 1 + CGFloat(strength) * (tint[1] - 1)
+        let blue = 1 + CGFloat(strength) * (tint[2] - 1)
         let tinted = image.applyingFilter(
             "CIColorMatrix",
             parameters: [

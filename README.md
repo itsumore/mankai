@@ -37,6 +37,20 @@ Built with SwiftUI and UIKit, Mankai brings local books, network libraries, and 
 
 [View all screenshots](https://mankai.app/screenshots/)
 
+## Building this iOS 16 port
+
+The local port targets iOS 16.0 and builds with Xcode 26.6. The pinned SwiftSMB release references the former URL of its libsmb2 submodule. For a fresh checkout, resolve the locked packages with Git's URL mapping enabled for the build:
+
+```sh
+GIT_CONFIG_COUNT=1 \
+GIT_CONFIG_KEY_0=url.https://github.com/RuiNelson/libsmb2-SwiftSMB.git.insteadOf \
+GIT_CONFIG_VALUE_0=https://github.com/RuiNelson/libsmb2.git \
+xcodebuild -resolvePackageDependencies -disableAutomaticPackageResolution \
+  -project mankai.xcodeproj -scheme mankai -scmProvider system
+```
+
+For a device build, pass your signing team as `DEVELOPMENT_TEAM` and a unique base identifier as `MANKAI_BUNDLE_ID`. The thumbnail extension uses the same base identifier with the `.thumbnail` suffix.
+
 ## Features
 
 - **Flexible sources** — JavaScript, file system, Mankai Compatible, Komga Server, Kavita Server, and Suwayomi Server sources, plus OPDS catalogs and SMB, FTP, SFTP, FTPS, NFS, and WebDAV shares.

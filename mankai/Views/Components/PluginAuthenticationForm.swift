@@ -74,7 +74,7 @@ struct PluginAuthenticationForm<Credentials: PluginAuthenticationCredentials, Fi
                 fields($credentials)
             }
         }
-        .onChange(of: serverURL) {
+        .onValueChange(of: serverURL) {
             guard let configuration = serverConfiguration, !configuration.configValues.isEmpty
             else { return }
             if let name = configuration.configValues["name"] { self.name = name }

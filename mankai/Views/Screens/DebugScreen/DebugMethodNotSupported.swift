@@ -9,7 +9,7 @@ import SwiftUI
 
 struct DebugMethodNotSupported: View {
     var body: some View {
-        ContentUnavailableView {
+        EmptyStateView {
             Label {
                 Text("methodNotSupported")
             } icon: {

@@ -100,7 +100,7 @@ struct AppearanceSettingsScreen: View {
         }
         .navigationTitle("appearance").navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: refreshSelection)
-        .onChange(of: scenePhase) { _, newPhase in if newPhase == .active { refreshSelection() } }
+        .onValueChange(of: scenePhase) { _, newPhase in if newPhase == .active { refreshSelection() } }
         .alert(
             "appIconUpdateFailed",
             isPresented: Binding(

@@ -22,7 +22,7 @@ struct DownloadModal: View {
         NavigationStack {
             Group {
                 if downloadService.sessionDownloads.isEmpty && savedMangas.isEmpty {
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noActiveDownloads", systemImage: "arrow.down.circle",
                         description: Text("downloadQueueIsEmpty"))
                 } else {
@@ -135,7 +135,7 @@ struct DownloadedMangaRow: View {
         .buttonStyle(.plain)
         .contextMenu {
             if manga.meta != nil, !downloadedChapterIds.isEmpty {
-                Button("export", systemImage: "square.and.arrow.up") { showingExportModal = true }
+                IconButton("export", systemImage: "square.and.arrow.up") { showingExportModal = true }
             }
         }
         .sheet(isPresented: $showingExportModal) {

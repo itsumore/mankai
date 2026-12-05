@@ -78,7 +78,7 @@ private struct TextConfigView<ConfigurableObject: Configurable & ObservableObjec
             .textFieldStyle(ConfigTextFieldStyle()).autocapitalization(.none)
             .onAppear { updateTextValue() }
             .onReceive(configurable.objectWillChange) { _ in updateTextValue() }
-            .onChange(of: textValue, initial: false) { _, newValue in
+            .onValueChange(of: textValue, initial: false) { _, newValue in
                 do { try configurable.setConfig(key: config.key, value: newValue) } catch {
                     errorMessage = error.localizedDescription
                     showErrorAlert = true
@@ -130,7 +130,7 @@ private struct SliderConfigView<ConfigurableObject: Configurable & ObservableObj
 
             Slider(value: $sliderValue, in: range, step: step).onAppear { updateSliderValue() }
                 .onReceive(configurable.objectWillChange) { _ in updateSliderValue() }
-                .onChange(of: sliderValue, initial: false) { _, newValue in
+                .onValueChange(of: sliderValue, initial: false) { _, newValue in
                     do { try configurable.setConfig(key: config.key, value: newValue) } catch {
                         errorMessage = error.localizedDescription
                         showErrorAlert = true
@@ -191,7 +191,7 @@ private struct NumberConfigView<ConfigurableObject: Configurable & ObservableObj
             .textFieldStyle(ConfigTextFieldStyle()).keyboardType(.decimalPad)
             .onAppear { updateNumberValue() }
             .onReceive(configurable.objectWillChange) { _ in updateNumberValue() }
-            .onChange(of: numberValue, initial: false) { _, newValue in
+            .onValueChange(of: numberValue, initial: false) { _, newValue in
                 do { try configurable.setConfig(key: config.key, value: newValue) } catch {
                     errorMessage = error.localizedDescription
                     showErrorAlert = true
@@ -239,7 +239,7 @@ private struct BooleanConfigView<ConfigurableObject: Configurable & ObservableOb
         }
         .onAppear { updateBoolValue() }
         .onReceive(configurable.objectWillChange) { _ in updateBoolValue() }
-        .onChange(of: boolValue, initial: false) { _, newValue in
+        .onValueChange(of: boolValue, initial: false) { _, newValue in
             do { try configurable.setConfig(key: config.key, value: newValue) } catch {
                 errorMessage = error.localizedDescription
                 showErrorAlert = true
@@ -281,7 +281,7 @@ private struct SelectConfigView<ConfigurableObject: Configurable & ObservableObj
                         config.nameLabel
                     }
                     .pickerStyle(.menu)
-                    .onChange(of: selectedValue, initial: false) { _, newValue in
+                    .onValueChange(of: selectedValue, initial: false) { _, newValue in
                         do {
                             if let newValue {
                                 try configurable.setConfig(key: config.key, value: newValue)

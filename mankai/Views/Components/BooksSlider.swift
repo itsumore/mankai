@@ -97,7 +97,7 @@ struct BooksSlider: View {
             }
         }
         .animation(.easeInOut(duration: 0.18), value: isInteracting)
-        .sensoryFeedback(.selection, trigger: feedbackTrigger).zIndex(1)
+        .onValueChange(of: feedbackTrigger) { UISelectionFeedbackGenerator().selectionChanged() }.zIndex(1)
     }
 
     private var progressPercentage: Int { Int((normalizedProgress(for: value) * 100).rounded()) }

@@ -144,7 +144,7 @@ struct FilesScreen: View {
     }
 
     var body: some View {
-        content.scrollBounceBehavior(.always, axes: .vertical)
+        content.alwaysBounceVertically()
             .refreshable {
                 guard !isBusy else { return }
                 refreshId = UUID()
@@ -154,7 +154,7 @@ struct FilesScreen: View {
             .environment(\.editMode, $editMode)
             .onAppear { setTabBarHidden(isSelecting, tabBarRequestID) }
             .onDisappear { setTabBarHidden(false, tabBarRequestID) }
-            .onChange(of: editMode) { oldMode, mode in
+            .onValueChange(of: editMode) { oldMode, mode in
                 if !mode.isEditing { selectedPaths.removeAll() }
                 guard oldMode.isEditing != mode.isEditing else { return }
                 setTabBarHidden(mode.isEditing, tabBarRequestID)
@@ -195,7 +195,7 @@ struct FilesScreen: View {
                     share: AppDirBrowsablePlugin.shared,
                     entry: AppDirBrowsablePlugin.shared.downloadsEntity)
             }
-            .navigationDestination(item: $readerRoute) { route in
+            .itemDestination(item: $readerRoute) { route in
                 ReaderScreen(
                     plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                     usesDownloadedMetadata: route.usesDownloadedMetadata,
@@ -252,7 +252,7 @@ struct FilesScreen: View {
                         directoryListView(entity: item.entity)
                     }
                 }
-                .disabled(isSelecting).selectionDisabled()
+                .disabled(isSelecting).excludeFromSelection()
             }
         }
         .buttonStyle(.plain)
@@ -271,11 +271,11 @@ struct FilesScreen: View {
                         .padding(.horizontal, 32)
                 }
                 case .failed(let message):
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "failedToLoadList", systemImage: "exclamationmark.triangle",
                         description: Text(message))
                 case .loaded:
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noEntities", systemImage: "tray",
                         description: Text("noEntitiesDescription"))
             }
@@ -323,7 +323,7 @@ struct FilesScreen: View {
 
             ToolbarItem(placement: .topBarTrailing) {
                 if #available(iOS 26.0, *) {
-                    Button("done", systemImage: "checkmark") {
+                    IconButton("done", systemImage: "checkmark") {
                         withAnimation { editMode = .inactive }
                     }
                     .labelStyle(.iconOnly).buttonStyle(.borderedProminent)
@@ -358,13 +358,13 @@ struct FilesScreen: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Section {
-                        Button("select", systemImage: "checkmark.circle") {
+                        IconButton("select", systemImage: "checkmark.circle") {
                             withAnimation { editMode = .active }
                         }
                         .disabled(selectablePaths.isEmpty || isBusy)
 
                         if folderURL != nil {
-                            Button("openInFiles", systemImage: "folder") { openInFilesApp() }
+                            IconButton("openInFiles", systemImage: "folder") { openInFilesApp() }
                         }
                     }
 
@@ -395,7 +395,7 @@ struct FilesScreen: View {
     }
 
     private func fileActionButton(_ action: FileAction, for items: [FileItem]) -> some View {
-        Button(action.title, systemImage: action.systemImage, role: action.role) {
+        IconButton(action.title, systemImage: action.systemImage, role: action.role) {
             requestBatchAction(action, for: items)
         }
         .disabled(!canPerform(action, on: items))

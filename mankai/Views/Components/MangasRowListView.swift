@@ -60,7 +60,7 @@ struct MangasRowListView: View {
                             }
                         }
                     }
-                    .scrollClipDisabled()
+                    .adaptiveScrollClipDisabled()
                     .frame(minHeight: horizontalSizeClass == .regular ? 240 : 200)
                 }
             } else {

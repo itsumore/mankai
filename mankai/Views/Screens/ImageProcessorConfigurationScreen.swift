@@ -86,7 +86,7 @@ struct ImageProcessorConfigurationScreen: View {
                         }
                 }
             } else {
-                ContentUnavailableView("imageProcessorRemoved", systemImage: "slider.horizontal.3")
+                EmptyStateView("imageProcessorRemoved", systemImage: "slider.horizontal.3")
             }
         }
         .navigationTitle(model?.title ?? "").navigationBarTitleDisplayMode(.inline)

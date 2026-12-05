@@ -55,7 +55,7 @@ import SwiftUI
 
 extension View {
     @ViewBuilder fileprivate func detectDuo() -> some View {
-        #if !targetEnvironment(macCatalyst)
+        #if !targetEnvironment(macCatalyst) && compiler(>=6.4)
             if #available(iOS 27.1, *) {
                 onHingeChange { _, context in
                     UserDefaults.standard.set(

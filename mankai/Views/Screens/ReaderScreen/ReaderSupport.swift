@@ -195,7 +195,7 @@ final class ScrollOverscrollIndicatorController: UIHostingController<ReaderOvers
                 rootView: ReaderOverscrollIndicator(
                     progress: 0, direction: .up, step: .previous, availability: .unavailable))
         sizingOptions = .intrinsicContentSize
-        safeAreaRegions = []
+        if #available(iOS 16.4, *) { safeAreaRegions = [] }
     }
 
     @available(*, unavailable) required init?(coder _: NSCoder) {

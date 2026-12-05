@@ -69,7 +69,7 @@ struct SourceSearchScreen: View {
                 }
                 .padding()
             }
-            .onChange(of: selectedSort, initial: false) { _, _ in
+            .onValueChange(of: selectedSort, initial: false) { _, _ in
                 proxy.scrollTo("mangasList", anchor: .top)
             }
         }
@@ -77,14 +77,14 @@ struct SourceSearchScreen: View {
             if allMangas.isEmpty && isLoading {
                 ProgressView()
             } else if allMangas.isEmpty && !mangas.isEmpty {
-                ContentUnavailableView(
+                EmptyStateView(
                     "noResultsFound", systemImage: "magnifyingglass",
                     description: Text("noResultsFoundDescription"))
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitleWithSubtitle(title: Text(plugin.name ?? plugin.id), subtitle: Text(query))
-        .navigationDestination(item: $readerRoute) { route in
+        .itemDestination(item: $readerRoute) { route in
             ReaderScreen(
                 plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                 usesDownloadedMetadata: route.usesDownloadedMetadata,
@@ -101,7 +101,7 @@ struct SourceSearchScreen: View {
             }
         }
         .onAppear { search() }.onReceive(pluginService.objectWillChange) { search() }
-        .onChange(of: plugin.supportsSearch(genre: selectedGenre, sortBy: selectedSort)) {
+        .onValueChange(of: plugin.supportsSearch(genre: selectedGenre, sortBy: selectedSort)) {
             _, supported in if !supported { search() }
         }
         .onDisappear { searchTask?.cancel() }

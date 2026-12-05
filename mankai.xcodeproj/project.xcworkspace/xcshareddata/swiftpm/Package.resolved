@@ -122,8 +122,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax",
       "state" : {
-        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
-        "version" : "604.0.0"
+        "revision" : "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+        "version" : "603.0.2"
       }
     },
     {
@@ -131,8 +131,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RuiNelson/SwiftSMB",
       "state" : {
-        "revision" : "cd53c88bafca769a9eb13f33d1a5015bfdf58c0d",
-        "version" : "5.3.0"
+        "revision" : "107c0909d8780166a601846608c3f63bcb42cdf9",
+        "version" : "3.3.1"
       }
     },
     {

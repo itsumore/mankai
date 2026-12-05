@@ -116,7 +116,7 @@ struct ShareInfoScreen: View {
             if isEditable {
                 Section {
                     TextField("default", text: $name)
-                        .onChange(of: name, initial: false) { updateSettings() }
+                        .onValueChange(of: name, initial: false) { updateSettings() }
                 } header: {
                     Text("displayName")
                 }
@@ -190,10 +190,10 @@ struct ShareInfoScreen: View {
     @ViewBuilder private var credentialFields: some View {
         TextField("username", text: $username).textInputAutocapitalization(.never)
             .autocorrectionDisabled().textContentType(.username)
-            .onChange(of: username, initial: false) { updateSettings() }
+            .onValueChange(of: username, initial: false) { updateSettings() }
 
         SecureField("password", text: $password).textContentType(.password)
-            .onChange(of: password, initial: false) { updateSettings() }
+            .onValueChange(of: password, initial: false) { updateSettings() }
     }
 
     private func updateSettings() {

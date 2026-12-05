@@ -66,9 +66,9 @@ struct ProgressArrowView: View {
                 .foregroundStyle(isComplete ? .white : strokeColor)
         }
         .frame(width: size, height: size).scaleEffect(isComplete ? completionScale : 1)
-        .animation(.bouncy(duration: 0.5, extraBounce: 0.3), value: isComplete)
-        .sensoryFeedback(.impact(weight: .medium, intensity: 1.0), trigger: isComplete) {
-            oldValue, newValue in !oldValue && newValue
+        .animation(.spring(response: 0.5, dampingFraction: 0.65), value: isComplete)
+        .onValueChange(of: isComplete) { _, completed in
+            if completed { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
         }
     }
 }

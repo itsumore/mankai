@@ -126,18 +126,18 @@ struct HomeTab: View {
                 if library.filteredOrders.isEmpty {
                     Group {
                         if !isDownloadsMode && library.orders.isEmpty {
-                            ContentUnavailableView(
+                            EmptyStateView(
                                 "noSavedManga", systemImage: "bookmark.slash",
                                 description: Text("noSavedMangaDescription"))
                         } else if isDownloadsMode && library.orders.isEmpty && isLoadingDownloads {
                             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else {
-                            ContentUnavailableView(
+                            EmptyStateView(
                                 "noResultsFound", systemImage: "magnifyingglass",
                                 description: Text("noResultsFoundDescription"))
                         }
                     }
-                    .frame(maxWidth: .infinity).containerRelativeFrame(.vertical)
+                    .frame(maxWidth: .infinity).fillEmptyViewport()
                 } else {
                     VStack(spacing: 12) {
                         MangasListView(
@@ -150,7 +150,7 @@ struct HomeTab: View {
                     .padding()
                 }
             }
-            .scrollBounceBehavior(.always, axes: .vertical)
+            .alwaysBounceVertically()
             .refreshable {
                 if isDownloadsMode { await reloadDownloads() } else { await performUpdate() }
             }
@@ -194,8 +194,8 @@ struct HomeTab: View {
                     ? LocalizedStringKey("searchDownloadedManga")
                     : LocalizedStringKey("searchSavedManga")
             )
-            .onChange(of: searchText) { filterManga() }.onChange(of: status) { filterManga() }
-            .onChange(of: dataSource) {
+            .onValueChange(of: searchText) { filterManga() }.onValueChange(of: status) { filterManga() }
+            .onValueChange(of: dataSource) {
                 Task { if isDownloadsMode { await reloadDownloads() } else { updateLibrary() } }
             }
             .onAppear {
@@ -218,7 +218,7 @@ struct HomeTab: View {
                 if !isDownloadsMode { applySnapshotChange(change) }
             }
             .onReceive(ProgressService.shared.changes) { change in applyProgressChange(change) }
-            .onChange(of: mangaLanguageService.languages) { filterManga() }
+            .onValueChange(of: mangaLanguageService.languages) { filterManga() }
             .onReceive(
                 NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
             ) { _ in checkInternetAndPrompt() }
@@ -240,14 +240,14 @@ struct HomeTab: View {
                     showingDownloads = false
                 }
             }
-            .navigationDestination(item: $readerRoute) { route in
+            .itemDestination(item: $readerRoute) { route in
                 ReaderScreen(
                     plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                     usesDownloadedMetadata: route.usesDownloadedMetadata,
                     chapterGroupIndex: route.chapterGroupIndex, chapter: route.chapter,
                     initialPage: route.initialPage)
             }
-            .navigationDestination(item: $mangaDetailsRoute) { route in
+            .itemDestination(item: $mangaDetailsRoute) { route in
                 MangaDetailsScreen(plugin: route.plugin, manga: route.manga).id(route.id)
             }
             .alert("noInternetConnection", isPresented: $showNoInternetAlert) {
@@ -290,7 +290,7 @@ struct HomeTab: View {
                     filterManga()
                 })
         )
-        .menuActionDismissBehavior(.disabled)
+        .keepMenuOpen()
     }
 
     private func updateLibrary() {

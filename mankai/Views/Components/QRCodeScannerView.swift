@@ -43,7 +43,7 @@ struct QRCodeScannerView: UIViewRepresentable {
         private var previewLayer: AVCaptureVideoPreviewLayer {
             layer as! AVCaptureVideoPreviewLayer
         }
-        private var rotationCoordinator: AVCaptureDevice.RotationCoordinator?
+        private var rotationCoordinator: AnyObject?
         private var rotationObservation: NSKeyValueObservation?
         private var runningObservation: NSKeyValueObservation?
 
@@ -52,10 +52,11 @@ struct QRCodeScannerView: UIViewRepresentable {
             previewLayer.videoGravity = .resizeAspectFill
             previewLayer.session = session
 
-            if let device {
-                rotationCoordinator = AVCaptureDevice.RotationCoordinator(
+            if #available(iOS 17, *), let device {
+                let coordinator = AVCaptureDevice.RotationCoordinator(
                     device: device, previewLayer: previewLayer)
-                rotationObservation = rotationCoordinator?
+                rotationCoordinator = coordinator
+                rotationObservation = coordinator
                     .observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new])
                 { [weak self] _, _ in Task { @MainActor in self?.updateRotation() } }
             }
@@ -78,11 +79,19 @@ struct QRCodeScannerView: UIViewRepresentable {
         }
 
         private func updateRotation() {
-            guard let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelPreview,
-                let connection = previewLayer.connection,
-                connection.isVideoRotationAngleSupported(angle)
-            else { return }
-            connection.videoRotationAngle = angle
+            guard let connection = previewLayer.connection else { return }
+            if #available(iOS 17, *), let coordinator = rotationCoordinator as? AVCaptureDevice.RotationCoordinator {
+                let angle = coordinator.videoRotationAngleForHorizonLevelPreview
+                if connection.isVideoRotationAngleSupported(angle) { connection.videoRotationAngle = angle }
+            } else if connection.isVideoOrientationSupported, let orientation = window?.windowScene?.interfaceOrientation {
+                switch orientation {
+                case .portrait: connection.videoOrientation = .portrait
+                case .portraitUpsideDown: connection.videoOrientation = .portraitUpsideDown
+                case .landscapeLeft: connection.videoOrientation = .landscapeLeft
+                case .landscapeRight: connection.videoOrientation = .landscapeRight
+                default: break
+                }
+            }
         }
     }
 

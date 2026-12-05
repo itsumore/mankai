@@ -66,20 +66,18 @@ struct DebugScreen: View {
 
                                 HStack {
                                     Text("key").font(.caption).foregroundStyle(.secondary)
-                                    Text(config.key).font(.caption).fontDesign(.monospaced)
+                                    Text(config.key).font(.system(.caption, design: .monospaced))
                                 }
 
                                 HStack {
                                     Text("default").font(.caption).foregroundStyle(.secondary)
-                                    Text(String(describing: config.defaultValue)).font(.caption)
-                                        .fontDesign(.monospaced)
+                                    Text(String(describing: config.defaultValue)).font(.system(.caption, design: .monospaced))
                                 }
 
                                 if let options = config.options {
                                     HStack {
                                         Text("option").font(.caption).foregroundStyle(.secondary)
-                                        Text(String(describing: options)).font(.caption)
-                                            .fontDesign(.monospaced)
+                                        Text(String(describing: options)).font(.system(.caption, design: .monospaced))
                                     }
                                 }
                             }

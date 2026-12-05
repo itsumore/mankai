@@ -1,22 +1,22 @@
-ê
+ê
 0
 
 inputImage256x256 RGB image tile
 "€€R6
 outputImage1024x1024 upscaled RGB tile
 "€€¢ü
-9Small x4 SRVGG model optimized for animation video framesxinntao/Real-ESRGAN"BSD-3-Clause (Real-ESRGAN)¢+
-$com.github.apple.coremltools.version9.0¢z
-com.openai.realesrgan.sourceZhttps://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth¢3
-#com.github.apple.coremltools.sourcetorch==2.7.0¢:
+9Small x4 SRVGG model optimized for animation video framesxinntao/Real-ESRGAN"BSD-3-Clause (Real-ESRGAN)¢3
+#com.github.apple.coremltools.sourcetorch==2.7.0¢&
+com.openai.realesrgan.tile-size256¢:
 ,com.github.apple.coremltools.conversion_date
-2026-09-06¢0
-'com.openai.realesrgan.deployment-targetiOS17¢3
-com.openai.realesrgan.modelrealesr-animevideov3¢:
-+com.github.apple.coremltools.source_dialectTorchScript¢&
-com.openai.realesrgan.tile-size256¢ 
-com.openai.realesrgan.scale4²âøôö
-mainêö
+2026-09-06¢ 
+com.openai.realesrgan.scale4¢:
++com.github.apple.coremltools.source_dialectTorchScript¢3
+com.openai.realesrgan.modelrealesr-animevideov3¢z
+com.openai.realesrgan.sourceZhttps://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-animevideov3.pth¢+
+$com.github.apple.coremltools.version9.0¢0
+'com.openai.realesrgan.deployment-targetiOS16²Ë†Ý„
+mainÓ„
 .
 
 inputImage 
@@ -24,8 +24,8 @@ inputImage
 
 
 €
-€CoreML7­ö
-CoreML7 öoutputImaget
+€CoreML6–„
+CoreML6‰„outputImaget
 const 
 inputImage__scaled___y_0
 *
@@ -39,14 +39,14 @@ inputImage
 
 "
 inputImage__scaled___y_0£
-mul
+mul!
+y
+
+inputImage__scaled___y_0
 x
 
 
-inputImage!
-y
-
-inputImage__scaled___y_08
+inputImage8
 inputImage__scaled__ 
 
 
@@ -186,13 +186,13 @@ inputImage!
 
 "
 model_body_0_bias_to_fp16¤
-cast'
-dtype
-
-inputImage_to_fp16_dtype_0
+cast
 x
 
-inputImage__scaled__6
+inputImage__scaled__'
+dtype
+
+inputImage_to_fp16_dtype_06
 inputImage_to_fp16 
 
 
@@ -205,31 +205,31 @@ inputImage!
 
 "
 cast_1û
-conv)
-weight
-
-model_body_0_weight_to_fp16"
+conv
+pad
+
+input_1_pad_0
+x
+
+inputImage_to_fp16
+groups
+
+input_1_groups_0%
+bias
+
+model_body_0_bias_to_fp16"
 pad_type
 
 input_1_pad_type_0$
 	dilations
 
-input_1_dilations_0%
-bias
-
-model_body_0_bias_to_fp16
-groups
-
-input_1_groups_0
-x
-
-inputImage_to_fp16
-pad
-
-input_1_pad_0 
+input_1_dilations_0 
 strides
 
-input_1_strides_05
+input_1_strides_0)
+weight
+
+model_body_0_weight_to_fp165
 input_1_cast_fp16 
 
 
@@ -240,28 +240,31 @@ inputImage!
 name
 
 "
-input_1_cast_fp16‹
+input_1_cast_fp16ô
 const
 input_3_alpha_0
 
-
-@*:
-val3
+
+
+@*¢
+valš
 
-
-@*#
-@model_path/weights/weight.binÀ*%
+
+
+@‰
+†:ƒ
+€ ƒº×9”˜»#·o®*¸¼Ù7p¦Œ1•š'¼\4[°@³‚½ú¹78;Ã!½9´&2Ø;š¶©;Í•V®v¶™@,Ñ—Ô§Ù¸¼!h·1³&91 ö¶±®º;>´”T8¢³y4B¼¸´;V¹Ùºnºm—Þ¸	 Z˜o·¨3Á;¿®*%
 name
 
 "
 input_3_alpha_0¡
-prelu
-alpha
-
-input_3_alpha_0
+prelu
 x
 
-input_1_cast_fp165
+input_1_cast_fp16
+alpha
+
+input_3_alpha_05
 input_3_cast_fp16 
 
 
@@ -378,31 +381,31 @@ inputImage!
 
 "
 model_body_2_bias_to_fp16ú
-conv)
-weight
-
-model_body_2_weight_to_fp16"
+conv
+pad
+
+input_5_pad_0
+x
+
+input_3_cast_fp16
+groups
+
+input_5_groups_0%
+bias
+
+model_body_2_bias_to_fp16"
 pad_type
 
 input_5_pad_type_0$
 	dilations
 
-input_5_dilations_0%
-bias
-
-model_body_2_bias_to_fp16
-groups
-
-input_5_groups_0
-x
-
-input_3_cast_fp16
-pad
-
-input_5_pad_0 
+input_5_dilations_0 
 strides
 
-input_5_strides_05
+input_5_strides_0)
+weight
+
+model_body_2_weight_to_fp165
 input_5_cast_fp16 
 
 
@@ -413,28 +416,32 @@ inputImage!
 name
 
 "
-input_5_cast_fp16Œ
+input_5_cast_fp16ô
 const
 input_7_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€â*%
+
+
+@‰
+†:ƒ
+€R8:-.7­´±7º¹–­c,>6_ŽÓ"•§/ú;–(U5ß°f¸·-£š¸©$¤¸ª0<³³5¦4)¡n0@2^%¨>·Ÿµ´æ-‘²¹šÔ±
+®5­Ï¬‚¸Ów¯Ô;ó¤È²‘¸V,<_ª¬6´‚/ä±Œ¬:³È¶±Â­“"½¸*%
 name
 
 "
 input_7_alpha_0¡
-prelu
-alpha
-
-input_7_alpha_0
+prelu
 x
 
-input_5_cast_fp165
+input_5_cast_fp16
+alpha
+
+input_7_alpha_05
 input_7_cast_fp16 
 
 
@@ -551,31 +558,31 @@ inputImage!
 
 "
 model_body_4_bias_to_fp16ú
-conv)
-weight
-
-model_body_4_weight_to_fp16"
+conv
+pad
+
+input_9_pad_0
+x
+
+input_7_cast_fp16
+groups
+
+input_9_groups_0%
+bias
+
+model_body_4_bias_to_fp16"
 pad_type
 
 input_9_pad_type_0$
 	dilations
 
-input_9_dilations_0%
-bias
-
-model_body_4_bias_to_fp16
-groups
-
-input_9_groups_0
-x
-
-input_7_cast_fp16
-pad
-
-input_9_pad_0 
+input_9_dilations_0 
 strides
 
-input_9_strides_05
+input_9_strides_0)
+weight
+
+model_body_4_weight_to_fp165
 input_9_cast_fp16 
 
 
@@ -586,28 +593,31 @@ inputImage!
 name
 
 "
-input_9_cast_fp16Ž
+input_9_cast_fp16ö
 const 
 input_11_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀ¦	*&
+
+
+@‰
+†:ƒ
+€Æ:»A<´–4ý8Ï¶Þ4k±à:£. ºZ8'7“<ž0á;Õ·eºƒ»2¬©7:5:«8Î8D±{8`5Uºœ®r°j3P¥ÚµH·¦0¸g6//é.¾0Rº¶0H°§;Í6î0÷1Ã¸ò;C¹ ²›4‰³Ÿ6Av"¹ºä°Ù0…°*&
 name
 
 "
 input_11_alpha_0¤
-prelu
-alpha
-
-input_11_alpha_0
+prelu
 x
 
-input_9_cast_fp166
+input_9_cast_fp16
+alpha
+
+input_11_alpha_06
 input_11_cast_fp16 
 
 
@@ -724,31 +734,31 @@ inputImage!
 
 "
 model_body_6_bias_to_fp16‚
-conv)
-weight
-
-model_body_6_weight_to_fp16#
+conv
+pad
+
+input_13_pad_0
+x
+
+input_11_cast_fp16
+groups
+
+input_13_groups_0%
+bias
+
+model_body_6_bias_to_fp16#
 pad_type
 
 input_13_pad_type_0%
 	dilations
 
-input_13_dilations_0%
-bias
-
-model_body_6_bias_to_fp16
-groups
-
-input_13_groups_0
-x
-
-input_11_cast_fp16
-pad
-
-input_13_pad_0!
+input_13_dilations_0!
 strides
 
-input_13_strides_06
+input_13_strides_0)
+weight
+
+model_body_6_weight_to_fp166
 input_13_cast_fp16 
 
 
@@ -759,28 +769,31 @@ inputImage!
 name 
 
 "
-input_13_cast_fp16Ž
+input_13_cast_fp16ö
 const 
 input_15_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€ë*&
+
+
+@‰
+†:ƒ
+€°<,¦[.‘::{7v6†°#ª%5e5ó(ü·Õ9<µ-v9;°³s%z¥K8z2ï<&/5½3u94Ž¥,63x509A7<°È5í²¸;8µ4 3v.’®ó;Ö4Î49S¸^<÷µ–°”´©t6a9"«Æ5ª··63ã9*&
 name
 
 "
 input_15_alpha_0¥
-prelu
-alpha
-
-input_15_alpha_0
+prelu
 x
 
-input_13_cast_fp166
+input_13_cast_fp16
+alpha
+
+input_15_alpha_06
 input_15_cast_fp16 
 
 
@@ -897,31 +910,31 @@ inputImage!
 
 "
 model_body_8_bias_to_fp16‚
-conv)
-weight
-
-model_body_8_weight_to_fp16#
+conv
+pad
+
+input_17_pad_0
+x
+
+input_15_cast_fp16
+groups
+
+input_17_groups_0%
+bias
+
+model_body_8_bias_to_fp16#
 pad_type
 
 input_17_pad_type_0%
 	dilations
 
-input_17_dilations_0%
-bias
-
-model_body_8_bias_to_fp16
-groups
-
-input_17_groups_0
-x
-
-input_15_cast_fp16
-pad
-
-input_17_pad_0!
+input_17_dilations_0!
 strides
 
-input_17_strides_06
+input_17_strides_0)
+weight
+
+model_body_8_weight_to_fp166
 input_17_cast_fp16 
 
 
@@ -932,28 +945,32 @@ inputImage!
 name 
 
 "
-input_17_cast_fp16Ž
+input_17_cast_fp16ö
 const 
 input_19_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀ¯*&
+
+
+@‰
+†:ƒ
+€o<(©„0
+5c*K°s;1<Ê5…6¥¯w²»¶d/@<$0™6;Æ:y72:«±º7[ ¿;ˆ4<c19ó7910Ö±ù,‘¬°<Y¶ô9m9Ì;ëµ±¼/"0å8q±q<¤¬G2[:ÿ:ÿ;G;-Ø8­=Ý9\4û´ ©I·V758*&
 name
 
 "
 input_19_alpha_0¥
-prelu
-alpha
-
-input_19_alpha_0
+prelu
 x
 
-input_17_cast_fp166
+input_17_cast_fp16
+alpha
+
+input_19_alpha_06
 input_19_cast_fp16 
 
 
@@ -1070,31 +1087,31 @@ inputImage!
  
 "
 model_body_10_bias_to_fp16„
-conv*
-weight 
-
-model_body_10_weight_to_fp16#
+conv
+pad
+
+input_21_pad_0
+x
+
+input_19_cast_fp16
+groups
+
+input_21_groups_0&
+bias
+
+model_body_10_bias_to_fp16#
 pad_type
 
 input_21_pad_type_0%
 	dilations
 
-input_21_dilations_0&
-bias
-
-model_body_10_bias_to_fp16
-groups
-
-input_21_groups_0
-x
-
-input_19_cast_fp16
-pad
-
-input_21_pad_0!
+input_21_dilations_0!
 strides
 
-input_21_strides_06
+input_21_strides_0*
+weight 
+
+model_body_10_weight_to_fp166
 input_21_cast_fp16 
 
 
@@ -1105,28 +1122,32 @@ inputImage!
 name 
 
 "
-input_21_cast_fp16Ž
+input_21_cast_fp16ö
 const 
 input_23_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€ô*&
+
+
+@‰
+†:ƒ
+€6:‚!R8…´Þ:¬{:ëºt±¯e3“7/&Ñ9m2Š´<ª<š5¾9o³Ú!´:(;K8ý»¨/®€0!b2†«Ï¢ß7,<¶3
+<D07389­ç9Ï6;4:.<N9-¯±9q;09Î82k9Ü7m®I/…¶•²š1´36*&
 name
 
 "
 input_23_alpha_0¥
-prelu
-alpha
-
-input_23_alpha_0
+prelu
 x
 
-input_21_cast_fp166
+input_21_cast_fp16
+alpha
+
+input_23_alpha_06
 input_23_cast_fp16 
 
 
@@ -1243,31 +1264,31 @@ inputImage!
  
 "
 model_body_12_bias_to_fp16„
-conv*
-weight 
-
-model_body_12_weight_to_fp16#
+conv
+pad
+
+input_25_pad_0
+x
+
+input_23_cast_fp16
+groups
+
+input_25_groups_0&
+bias
+
+model_body_12_bias_to_fp16#
 pad_type
 
 input_25_pad_type_0%
 	dilations
 
-input_25_dilations_0&
-bias
-
-model_body_12_bias_to_fp16
-groups
-
-input_25_groups_0
-x
-
-input_23_cast_fp16
-pad
-
-input_25_pad_0!
+input_25_dilations_0!
 strides
 
-input_25_strides_06
+input_25_strides_0*
+weight 
+
+model_body_12_weight_to_fp166
 input_25_cast_fp16 
 
 
@@ -1278,28 +1299,31 @@ inputImage!
 name 
 
 "
-input_25_cast_fp16Ž
+input_25_cast_fp16ö
 const 
 input_27_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀ¸*&
+
+
+@‰
+†:ƒ
+€Ê;4­A83:Ø®Ö;Æ<!<§8þ:W(Ñ58T=U·<Ç; ;‘7‘6Å(à4Ò5¶<Ö;“=Ê(ó:ç9A·}®Ò´Ê8<80;W¸ü:·³†4E¬Z¶yµ9:6£6·;Z¨D4—# ;x;B:C;4<6;1G)„ªU«´à.Ý9è8*&
 name
 
 "
 input_27_alpha_0¥
-prelu
-alpha
-
-input_27_alpha_0
+prelu
 x
 
-input_25_cast_fp166
+input_25_cast_fp16
+alpha
+
+input_27_alpha_06
 input_27_cast_fp16 
 
 
@@ -1416,31 +1440,31 @@ inputImage!
  
 "
 model_body_14_bias_to_fp16„
-conv*
-weight 
-
-model_body_14_weight_to_fp16#
+conv
+pad
+
+input_29_pad_0
+x
+
+input_27_cast_fp16
+groups
+
+input_29_groups_0&
+bias
+
+model_body_14_bias_to_fp16#
 pad_type
 
 input_29_pad_type_0%
 	dilations
 
-input_29_dilations_0&
-bias
-
-model_body_14_bias_to_fp16
-groups
-
-input_29_groups_0
-x
-
-input_27_cast_fp16
-pad
-
-input_29_pad_0!
+input_29_dilations_0!
 strides
 
-input_29_strides_06
+input_29_strides_0*
+weight 
+
+model_body_14_weight_to_fp166
 input_29_cast_fp16 
 
 
@@ -1451,28 +1475,31 @@ inputImage!
 name 
 
 "
-input_29_cast_fp16Ž
+input_29_cast_fp16ö
 const 
 input_31_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€ý*&
+
+
+@‰
+†:ƒ
+€=´u1#24;85ë;ó9Þ9/²…5ùµ :2;¿> ®Ù,ø7#<²8Ñ-!79–:\<¹;ô9œ3%¨Š4C-M0F°$4~4/<·4ç°¿0à¬Yz6™/p:;Ë¯q;6‰³9å;‘=ø9r0$5F:ý2¬.è²|8"î¹e.‹:*&
 name
 
 "
 input_31_alpha_0¥
-prelu
-alpha
-
-input_31_alpha_0
+prelu
 x
 
-input_29_cast_fp166
+input_29_cast_fp16
+alpha
+
+input_31_alpha_06
 input_31_cast_fp16 
 
 
@@ -1589,31 +1616,31 @@ inputImage!
  
 "
 model_body_16_bias_to_fp16„
-conv*
-weight 
-
-model_body_16_weight_to_fp16#
+conv
+pad
+
+input_33_pad_0
+x
+
+input_31_cast_fp16
+groups
+
+input_33_groups_0&
+bias
+
+model_body_16_bias_to_fp16#
 pad_type
 
 input_33_pad_type_0%
 	dilations
 
-input_33_dilations_0&
-bias
-
-model_body_16_bias_to_fp16
-groups
-
-input_33_groups_0
-x
-
-input_31_cast_fp16
-pad
-
-input_33_pad_0!
+input_33_dilations_0!
 strides
 
-input_33_strides_06
+input_33_strides_0*
+weight 
+
+model_body_16_weight_to_fp166
 input_33_cast_fp16 
 
 
@@ -1624,28 +1651,31 @@ inputImage!
 name 
 
 "
-input_33_cast_fp16Ž
+input_33_cast_fp16ö
 const 
 input_35_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀÁ$*&
+
+
+@‰
+†:ƒ
+€	9™7r0 3°¤,<'8«9ñ/·:C±©5$Â8W®Í1K¬i;Å£¯6Å-4Ï;®:<;|8²0—9<%ã)U°Ú2‚1;&4¢/ 9b1ì8ñ+<;";±½;×5o³„1\;=n:sªá«¥6 6K6õ4/³p«ä,–8¬;*&
 name
 
 "
 input_35_alpha_0¥
-prelu
-alpha
-
-input_35_alpha_0
+prelu
 x
 
-input_33_cast_fp166
+input_33_cast_fp16
+alpha
+
+input_35_alpha_06
 input_35_cast_fp16 
 
 
@@ -1762,31 +1792,31 @@ inputImage!
  
 "
 model_body_18_bias_to_fp16„
-conv*
-weight 
-
-model_body_18_weight_to_fp16#
+conv
+pad
+
+input_37_pad_0
+x
+
+input_35_cast_fp16
+groups
+
+input_37_groups_0&
+bias
+
+model_body_18_bias_to_fp16#
 pad_type
 
 input_37_pad_type_0%
 	dilations
 
-input_37_dilations_0&
-bias
-
-model_body_18_bias_to_fp16
-groups
-
-input_37_groups_0
-x
-
-input_35_cast_fp16
-pad
-
-input_37_pad_0!
+input_37_dilations_0!
 strides
 
-input_37_strides_06
+input_37_strides_0*
+weight 
+
+model_body_18_weight_to_fp166
 input_37_cast_fp16 
 
 
@@ -1797,28 +1827,31 @@ inputImage!
 name 
 
 "
-input_37_cast_fp16Ž
+input_37_cast_fp16ö
 const 
 input_39_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€†)*&
+
+
+@‰
+†:ƒ
+€›>ø2c7ò-¾«+²:;2Æ3C58;}¹‚4^±x9Œ5®5z.§;&5}1w8ü4¦:I<<à6e±7®«N,œ3S:%.Ê/O<É.Ê1N.ã.—,§¹Z;å:y´W;Ž3È(Ï:=<!;^3,¶;°-8 £¢-õ¬¹8‡±Hµ4;;*&
 name
 
 "
 input_39_alpha_0¥
-prelu
-alpha
-
-input_39_alpha_0
+prelu
 x
 
-input_37_cast_fp166
+input_37_cast_fp16
+alpha
+
+input_39_alpha_06
 input_39_cast_fp16 
 
 
@@ -1935,31 +1968,31 @@ inputImage!
  
 "
 model_body_20_bias_to_fp16„
-conv*
-weight 
-
-model_body_20_weight_to_fp16#
+conv
+pad
+
+input_41_pad_0
+x
+
+input_39_cast_fp16
+groups
+
+input_41_groups_0&
+bias
+
+model_body_20_bias_to_fp16#
 pad_type
 
 input_41_pad_type_0%
 	dilations
 
-input_41_dilations_0&
-bias
-
-model_body_20_bias_to_fp16
-groups
-
-input_41_groups_0
-x
-
-input_39_cast_fp16
-pad
-
-input_41_pad_0!
+input_41_dilations_0!
 strides
 
-input_41_strides_06
+input_41_strides_0*
+weight 
+
+model_body_20_weight_to_fp166
 input_41_cast_fp16 
 
 
@@ -1970,28 +2003,31 @@ inputImage!
 name 
 
 "
-input_41_cast_fp16Ž
+input_41_cast_fp16ö
 const 
 input_43_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀÊ-*&
+
+
+@‰
+†:ƒ
+€;:ˆ8Ï0%ºÞ#ß£<`8Ø6‡-,9y7¡5¯2O=íŸ]­µ5¹;6µ/ã¶A7';;Œ:l9ÄšC4ã:9N-v8q6È3ë;„19Úµd´;¸™/Þ6-<®¹!<Ö±À¨¸7	<c9.;Š¶ç³;.ºå/9°ª6l¸08v5;*&
 name
 
 "
 input_43_alpha_0¥
-prelu
-alpha
-
-input_43_alpha_0
+prelu
 x
 
-input_41_cast_fp166
+input_41_cast_fp16
+alpha
+
+input_43_alpha_06
 input_43_cast_fp16 
 
 
@@ -2108,31 +2144,31 @@ inputImage!
  
 "
 model_body_22_bias_to_fp16„
-conv*
-weight 
-
-model_body_22_weight_to_fp16#
+conv
+pad
+
+input_45_pad_0
+x
+
+input_43_cast_fp16
+groups
+
+input_45_groups_0&
+bias
+
+model_body_22_bias_to_fp16#
 pad_type
 
 input_45_pad_type_0%
 	dilations
 
-input_45_dilations_0&
-bias
-
-model_body_22_bias_to_fp16
-groups
-
-input_45_groups_0
-x
-
-input_43_cast_fp16
-pad
-
-input_45_pad_0!
+input_45_dilations_0!
 strides
 
-input_45_strides_06
+input_45_strides_0*
+weight 
+
+model_body_22_weight_to_fp166
 input_45_cast_fp16 
 
 
@@ -2143,28 +2179,32 @@ inputImage!
 name 
 
 "
-input_45_cast_fp16Ž
+input_45_cast_fp16ö
 const 
 input_47_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€2*&
+
+
+@‰
+†:ƒ
+€<@*l+¬7U®q¥b:×8É0‡.l8y²4Â³ó;Ü­^0Wµ\;÷¸_;Ï©G7N92<Ì«V9…1!*…8t°”¶z7: ’0€<?·’c¬‹3w¬f¼†µ=;
+© ¹v<¬|°ò¶"<†=/;X°/§5É,76h9’µˆ7º9Ó9*&
 name
 
 "
 input_47_alpha_0¥
-prelu
-alpha
-
-input_47_alpha_0
+prelu
 x
 
-input_45_cast_fp166
+input_45_cast_fp16
+alpha
+
+input_47_alpha_06
 input_47_cast_fp16 
 
 
@@ -2281,31 +2321,31 @@ inputImage!
  
 "
 model_body_24_bias_to_fp16„
-conv*
-weight 
-
-model_body_24_weight_to_fp16#
+conv
+pad
+
+input_49_pad_0
+x
+
+input_47_cast_fp16
+groups
+
+input_49_groups_0&
+bias
+
+model_body_24_bias_to_fp16#
 pad_type
 
 input_49_pad_type_0%
 	dilations
 
-input_49_dilations_0&
-bias
-
-model_body_24_bias_to_fp16
-groups
-
-input_49_groups_0
-x
-
-input_47_cast_fp16
-pad
-
-input_49_pad_0!
+input_49_dilations_0!
 strides
 
-input_49_strides_06
+input_49_strides_0*
+weight 
+
+model_body_24_weight_to_fp166
 input_49_cast_fp16 
 
 
@@ -2316,28 +2356,32 @@ inputImage!
 name 
 
 "
-input_49_cast_fp16Ž
+input_49_cast_fp16ö
 const 
 input_51_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀÓ6*&
+
+
+@‰
+†:ƒ
+€;h5V³¹®è¤M°Ð;!:Ð9|)÷6¹•µe$/;Å7¨2–888×¯p4Ñ/:½;à:I:v²À2®ß¹z08Â1¼0X<Ë1	¶¦µ*5^¸¯g¸R:68S,<\0Ô-Ž2;Â;ñ³
+ &°5ø50´p5:µ.Á#Ñ±*&
 name
 
 "
 input_51_alpha_0¥
-prelu
-alpha
-
-input_51_alpha_0
+prelu
 x
 
-input_49_cast_fp166
+input_49_cast_fp16
+alpha
+
+input_51_alpha_06
 input_51_cast_fp16 
 
 
@@ -2454,31 +2498,31 @@ inputImage!
  
 "
 model_body_26_bias_to_fp16„
-conv*
-weight 
-
-model_body_26_weight_to_fp16#
+conv
+pad
+
+input_53_pad_0
+x
+
+input_51_cast_fp16
+groups
+
+input_53_groups_0&
+bias
+
+model_body_26_bias_to_fp16#
 pad_type
 
 input_53_pad_type_0%
 	dilations
 
-input_53_dilations_0&
-bias
-
-model_body_26_bias_to_fp16
-groups
-
-input_53_groups_0
-x
-
-input_51_cast_fp16
-pad
-
-input_53_pad_0!
+input_53_dilations_0!
 strides
 
-input_53_strides_06
+input_53_strides_0*
+weight 
+
+model_body_26_weight_to_fp166
 input_53_cast_fp16 
 
 
@@ -2489,28 +2533,31 @@ inputImage!
 name 
 
 "
-input_53_cast_fp16Ž
+input_53_cast_fp16ö
 const 
 input_55_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€˜;*&
+
+
+@‰
+†:ƒ
+€F:22>žV¡æ5Ž¨â:å:ú µë¸8œ*+<F7L6Æ7š9¢œå¯_´6µ®8§:`8š:%¹è6v1C¹Qº_ºë°$;µµŠ7±k°À%‹6®0;83´<´9ñ9Ç;¢;%5r8Ÿ·ð´>.²×2ú:6¸6·¸s8*&
 name
 
 "
 input_55_alpha_0¥
-prelu
-alpha
-
-input_55_alpha_0
+prelu
 x
 
-input_53_cast_fp166
+input_53_cast_fp16
+alpha
+
+input_55_alpha_06
 input_55_cast_fp16 
 
 
@@ -2627,31 +2674,31 @@ inputImage!
  
 "
 model_body_28_bias_to_fp16„
-conv*
-weight 
-
-model_body_28_weight_to_fp16#
+conv
+pad
+
+input_57_pad_0
+x
+
+input_55_cast_fp16
+groups
+
+input_57_groups_0&
+bias
+
+model_body_28_bias_to_fp16#
 pad_type
 
 input_57_pad_type_0%
 	dilations
 
-input_57_dilations_0&
-bias
-
-model_body_28_bias_to_fp16
-groups
-
-input_57_groups_0
-x
-
-input_55_cast_fp16
-pad
-
-input_57_pad_0!
+input_57_dilations_0!
 strides
 
-input_57_strides_06
+input_57_strides_0*
+weight 
+
+model_body_28_weight_to_fp166
 input_57_cast_fp16 
 
 
@@ -2662,28 +2709,32 @@ inputImage!
 name 
 
 "
-input_57_cast_fp16Ž
+input_57_cast_fp16ö
 const 
 input_59_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀÜ?*&
+
+
+@‰
+†:ƒ
+€C;}6^°¹i2˜¶±:m;J0p°<5®0¦|4ƒ;‹4Ë2'2Ã6é¥¿#Ê¤²b:‰89 ;?¨ýµù9~¬:%¼"²¯17ù.ñªÄ¤†¹ô¯­=¶Š¡œ7y¶ö:¸±;<ï;¯±µ¬ë6éµä¨h²|5x;*4H1
+-à4*&
 name
 
 "
 input_59_alpha_0¥
-prelu
-alpha
-
-input_59_alpha_0
+prelu
 x
 
-input_57_cast_fp166
+input_57_cast_fp16
+alpha
+
+input_59_alpha_06
 input_59_cast_fp16 
 
 
@@ -2800,31 +2851,31 @@ inputImage!
  
 "
 model_body_30_bias_to_fp16„
-conv*
-weight 
-
-model_body_30_weight_to_fp16#
+conv
+pad
+
+input_61_pad_0
+x
+
+input_59_cast_fp16
+groups
+
+input_61_groups_0&
+bias
+
+model_body_30_bias_to_fp16#
 pad_type
 
 input_61_pad_type_0%
 	dilations
 
-input_61_dilations_0&
-bias
-
-model_body_30_bias_to_fp16
-groups
-
-input_61_groups_0
-x
-
-input_59_cast_fp16
-pad
-
-input_61_pad_0!
+input_61_dilations_0!
 strides
 
-input_61_strides_06
+input_61_strides_0*
+weight 
+
+model_body_30_weight_to_fp166
 input_61_cast_fp16 
 
 
@@ -2835,28 +2886,31 @@ inputImage!
 name 
 
 "
-input_61_cast_fp16Ž
+input_61_cast_fp16ö
 const 
 input_63_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.bin€¡D*&
+
+
+@‰
+†:ƒ
+€E;-ã22äµu2Ö:š:E0*©Y0z4E.8;Ä-ÿ°×5Ÿ¡Á:%1E;Ò¬fªÌ8¬$J;ü:¶5!3U19æ*û¬Ý©²’9f´û´œ¤áx;å:´k46'¦‰1;D´8í;î:66Å¶ 2Ûµe2€°¥:;Žµê©6ªc:*&
 name
 
 "
 input_63_alpha_0¥
-prelu
-alpha
-
-input_63_alpha_0
+prelu
 x
 
-input_61_cast_fp166
+input_61_cast_fp16
+alpha
+
+input_63_alpha_06
 input_63_cast_fp16 
 
 
@@ -2973,31 +3027,31 @@ inputImage!
  
 "
 model_body_32_bias_to_fp16„
-conv*
-weight 
-
-model_body_32_weight_to_fp16#
+conv
+pad
+
+input_65_pad_0
+x
+
+input_63_cast_fp16
+groups
+
+input_65_groups_0&
+bias
+
+model_body_32_bias_to_fp16#
 pad_type
 
 input_65_pad_type_0%
 	dilations
 
-input_65_dilations_0&
-bias
-
-model_body_32_bias_to_fp16
-groups
-
-input_65_groups_0
-x
-
-input_63_cast_fp16
-pad
-
-input_65_pad_0!
+input_65_dilations_0!
 strides
 
-input_65_strides_06
+input_65_strides_0*
+weight 
+
+model_body_32_weight_to_fp166
 input_65_cast_fp16 
 
 
@@ -3008,28 +3062,31 @@ inputImage!
 name 
 
 "
-input_65_cast_fp16Ž
+input_65_cast_fp16ö
 const 
 input_67_alpha_0
 
-
-@*;
-val4
+
+
+@*¢
+valš
 
-
-@*$
-@model_path/weights/weight.binÀåH*&
+
+
+@‰
+†:ƒ
+€Á %å$#Uf&“µ4^!ö%;ò;;X938ë/7‹q!!y4÷(Õ5¥7 ÈM*  ?¨-i9$‹:8 Š(‹%:x%V‘˜(Òš`+¢•&% ý*Û)ºÒ(Š(Ð"ƒ9D‡"ø.‡÷5*&
 name
 
 "
 input_67_alpha_0¥
-prelu
-alpha
-
-input_67_alpha_0
+prelu
 x
 
-input_65_cast_fp166
+input_65_cast_fp16
+alpha
+
+input_67_alpha_06
 input_67_cast_fp16 
 
 
@@ -3146,31 +3203,31 @@ inputImage!
  
 "
 model_body_34_bias_to_fp16ï
-conv*
-weight 
-
-model_body_34_weight_to_fp16 
+conv
+pad
+
+input_pad_0
+x
+
+input_67_cast_fp16
+groups
+
+input_groups_0&
+bias
+
+model_body_34_bias_to_fp16 
 pad_type
 
 input_pad_type_0"
 	dilations
 
-input_dilations_0&
-bias
-
-model_body_34_bias_to_fp16
-groups
-
-input_groups_0
-x
-
-input_67_cast_fp16
-pad
-
-input_pad_0
+input_dilations_0
 strides
 
-input_strides_03
+input_strides_0*
+weight 
+
+model_body_34_weight_to_fp163
 input_cast_fp16 
 
 
@@ -3182,13 +3239,13 @@ inputImage!
 
 "
 input_cast_fp16ž
-pixel_shuffle
-upscale_factor	
-
-var_5
+pixel_shuffle
 x
 
-input_cast_fp161
+input_cast_fp16
+upscale_factor	
+
+var_51
 out_cast_fp16 
 
 
@@ -3226,13 +3283,13 @@ inputImage!
 
 "
 base_scale_factor_width_0þ
-upsample_nearest_neighbor5
-scale_factor_height
-
-base_scale_factor_height_0
+upsample_nearest_neighbor
 x
 
-inputImage_to_fp163
+inputImage_to_fp165
+scale_factor_height
+
+base_scale_factor_height_03
 scale_factor_width
 
 base_scale_factor_width_02
@@ -3247,13 +3304,13 @@ inputImage!
 
 "
 base_cast_fp16•
-add
-x
-
-out_cast_fp16
+add
 y
 
-base_cast_fp165
+base_cast_fp16
+x
+
+out_cast_fp165
 var_243_cast_fp16 
 
 
@@ -3294,13 +3351,13 @@ inputImage!
 clip
 beta
 
-var_245_to_fp16
-alpha
-
-var_244_to_fp16
+var_245_to_fp16
 x
 
-var_243_cast_fp164
+var_243_cast_fp16
+alpha
+
+var_244_to_fp164
 clip_0_cast_fp16 
 
 
@@ -3325,13 +3382,13 @@ inputImage!
 
 "
 op_247_to_fp16™
-mul
-x
-
-clip_0_cast_fp16
+mul
 y
 
-var_247_to_fp165
+var_247_to_fp16
+x
+
+clip_0_cast_fp165
 var_248_cast_fp16 
 
 
@@ -3355,13 +3412,13 @@ inputImage!
 &
 $""
  op_248_cast_fp16_to_fp32_dtype_0¡
-cast.
-dtype%
-#
-!var_248_cast_fp16_to_fp32_dtype_0
+cast
 x
 
-var_248_cast_fp16/
+var_248_cast_fp16.
+dtype%
+#
+!var_248_cast_fp16_to_fp32_dtype_0/
 outputImage 
 
 

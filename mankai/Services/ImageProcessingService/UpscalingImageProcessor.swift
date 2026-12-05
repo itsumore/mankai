@@ -80,7 +80,7 @@ final class UpscalingImageProcessor: ImageProcessor, @unchecked Sendable {
     }
 
     func process(image: CIImage, pointSize: CGSize) async throws -> CIImage {
-        let (context, threshold) = await MainActor.run { (context, threshold) }
+        let (context, threshold) = await MainActor.run { (self.context, self.threshold) }
 
         guard threshold.isFinite else {
             Logger.imageProcessingService.debug(

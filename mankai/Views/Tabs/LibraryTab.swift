@@ -24,7 +24,7 @@ struct LibraryTab: View {
         NavigationStack {
             Group {
                 if plugins.isEmpty {
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noSourceAvailable", systemImage: "puzzlepiece.extension",
                         description: Text("noSourceAvailableDescription"))
                 } else {
@@ -37,12 +37,12 @@ struct LibraryTab: View {
                         }
                         .padding()
                     }
-                    .scrollClipDisabled()
+                    .adaptiveScrollClipDisabled()
                 }
             }
             .navigationTitle("library").onAppear { updatePlugins() }
             .onReceive(pluginService.objectWillChange) { updatePlugins() }
-            .onChange(of: hideBuiltInPlugins) {
+            .onValueChange(of: hideBuiltInPlugins) {
                 updatePlugins()
                 getSearchSuggestions(for: query)
             }
@@ -55,11 +55,11 @@ struct LibraryTab: View {
                 }
             }
             .onSubmit(of: .search) { performSearch() }
-            .onChange(of: query, initial: false) { _, newQuery in
+            .onValueChange(of: query, initial: false) { _, newQuery in
                 getSearchSuggestions(for: newQuery)
             }
             .onDisappear { searchTask?.cancel() }
-            .navigationDestination(item: $readerRoute) { route in
+            .itemDestination(item: $readerRoute) { route in
                 ReaderScreen(
                     plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                     usesDownloadedMetadata: route.usesDownloadedMetadata,
