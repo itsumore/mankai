@@ -10,7 +10,7 @@ import SwiftUI
 struct FilesTab: View {
     enum Destination: Hashable {
         case share(String)
-        case folder(shareID: String, entry: Entity, id: UUID = UUID())
+        case folder(shareID: String, entry: Entity, id: UUID? = UUID())
         case editShare(String)
     }
 
@@ -109,9 +109,9 @@ struct FilesTab: View {
             .navigationDestination(for: Destination.self) { destination in
                 switch destination { case .share(let shareId):
                     if let share = browseService.getPlugin(shareId) { FilesScreen(share: share) }
-                    case .folder(let shareID, let entry, let id):
+                    case .folder(let shareID, let entry, _):
                         if let share = browseService.plugins.first(where: { $0.id == shareID }) {
-                            FilesScreen(share: share, entry: entry).id(id)
+                            FilesScreen(share: share, entry: entry).id(destination)
                         }
                     case .editShare(let shareId):
                         if let share = browseService.getPlugin(shareId) {

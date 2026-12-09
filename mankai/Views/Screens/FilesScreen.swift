@@ -245,7 +245,9 @@ struct FilesScreen: View {
             if let fileType = item.fileType {
                 bookView(item, fileType: fileType).tag(item.id)
             } else {
-                NavigationLink(destination: FilesScreen(share: share, entry: item.entity)) {
+                NavigationLink(value: FilesTab.Destination.folder(
+                    shareID: share.id, entry: item.entity, id: nil
+                )) {
                     if viewMode == .grid {
                         directoryGridView(entity: item.entity)
                     } else {
