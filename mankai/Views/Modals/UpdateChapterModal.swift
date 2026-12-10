@@ -129,7 +129,7 @@ struct UpdateChapterModal: View {
                     PhotosPicker(selection: $selectedItems, matching: .images) {
                         Text("add").padding(.horizontal, 20)
                     }
-                    .onChange(of: selectedItems) {
+                    .onValueChange(of: selectedItems) {
                         if !selectedItems.isEmpty { addSelectedImages() }
                     }
 
@@ -224,6 +224,6 @@ struct UpdateChapterModal: View {
         } message: {
             Text(errorMessage)
         }
-        .onAppear { loadUrls() }.onChange(of: urls) { loadImages() }
+        .onAppear { loadUrls() }.onValueChange(of: urls) { loadImages() }
     }
 }

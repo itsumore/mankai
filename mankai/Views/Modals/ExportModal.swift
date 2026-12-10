@@ -128,13 +128,13 @@ struct ExportModal: View {
     }
 
     private var noDownloadsView: some View {
-        ContentUnavailableView {
+        EmptyStateView {
             Label("noDownloadedChapters", systemImage: "arrow.down.circle")
         } description: {
             Text("exportDownloadedChaptersOnly")
         } actions: {
             if let onDownload {
-                Button("download", systemImage: "arrow.down") {
+                IconButton("download", systemImage: "arrow.down") {
                     onDownload()
                     dismiss()
                 }

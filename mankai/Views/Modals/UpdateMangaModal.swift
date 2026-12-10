@@ -415,7 +415,7 @@ struct UpdateMangaContent: View {
             }
         }
         .onAppear { loadCoverImage() }
-        .onChange(of: selectedPhoto) { _, newPhoto in
+        .onValueChange(of: selectedPhoto) { _, newPhoto in
             Task {
                 if let newPhoto = newPhoto {
                     do {

@@ -77,7 +77,7 @@ final class DownsampleImageProcessor: ImageProcessor, @unchecked Sendable {
     }
 
     func process(image: CIImage, pointSize: CGSize) async throws -> CIImage {
-        let aggressiveness = await MainActor.run { aggressiveness }
+        let aggressiveness = await MainActor.run { self.aggressiveness }
 
         guard
             let maxPixelSize = Self.maxPixelSize(

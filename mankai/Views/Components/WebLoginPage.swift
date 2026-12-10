@@ -56,7 +56,7 @@ struct WebLoginPage: View {
                 Button("cancel") { if let onCancel { onCancel() } else { dismiss() } }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button("cookies", systemImage: "list.bullet.rectangle") { isShowingCookies = true }
+                IconButton("cookies", systemImage: "list.bullet.rectangle") { isShowingCookies = true }
             }
         }
         .sheet(isPresented: $isShowingCookies) { WebLoginCookiesSheet(cookies: $capturedCookies) }
@@ -80,7 +80,7 @@ private struct WebLoginCookiesSheet: View {
         NavigationStack {
             Group {
                 if cookies.isEmpty {
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noCookiesCaptured", systemImage: "list.bullet.rectangle")
                 } else {
                     List(cookies, id: \.self) { cookie in

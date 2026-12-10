@@ -80,12 +80,12 @@ struct SourceLibraryScreen: View {
                     Color.clear.frame(height: 1).onAppear { loadList() }
                 }
             }
-            .onChange(of: listKey, initial: false) { _, _ in
+            .onValueChange(of: listKey, initial: false) { _, _ in
                 proxy.scrollTo("mangasList", anchor: .top)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $readerRoute) { route in
+        .itemDestination(item: $readerRoute) { route in
             ReaderScreen(
                 plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                 usesDownloadedMetadata: route.usesDownloadedMetadata,
@@ -101,7 +101,7 @@ struct SourceLibraryScreen: View {
             }
         }
         .onSubmit(of: .search) { performSearch() }
-        .onChange(of: searchQuery, initial: false) { _, newQuery in
+        .onValueChange(of: searchQuery, initial: false) { _, newQuery in
             getSearchSuggestions(for: newQuery)
         }
         .onDisappear { searchTask?.cancel() }
@@ -136,7 +136,7 @@ struct SourceLibraryScreen: View {
             title: Text(plugin.name ?? plugin.id), subtitle: Text("library")
         )
         .onAppear { loadList() }.onReceive(plugin.objectWillChange) { reloadList() }
-        .onChange(of: plugin.supportsList(genre: selectedGenre, sortBy: selectedSort)) {
+        .onValueChange(of: plugin.supportsList(genre: selectedGenre, sortBy: selectedSort)) {
             _, supported in if !supported { reloadList() }
         }
     }

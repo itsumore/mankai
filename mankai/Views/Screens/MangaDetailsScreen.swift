@@ -17,7 +17,7 @@ private struct MangaDetailsLoadFailureDismissal: View {
 
     var body: some View {
         Color.clear.frame(width: 0, height: 0)
-            .onChange(of: shouldDismiss, initial: true) { _, shouldDismiss in
+            .onValueChange(of: shouldDismiss, initial: true) { _, shouldDismiss in
                 if shouldDismiss { dismiss() }
             }
     }
@@ -579,15 +579,15 @@ struct MangaDetailsScreen: View {
                     }
                 }
                 .frame(maxWidth: .infinity).onAppear { scrollToProgress(proxy: proxy) }
-                .onChange(of: progress, initial: false) { _, _ in scrollToProgress(proxy: proxy) }
-                .onChange(of: selectedChapterGroupIndex) {
+                .onValueChange(of: progress, initial: false) { _, _ in scrollToProgress(proxy: proxy) }
+                .onValueChange(of: selectedChapterGroupIndex) {
                     if let progress = progress {
                         proxy.scrollTo(progress.chapterId, anchor: .center)
                     }
                 }
             }
         } else if hasFinishedInitialLoad, mangaData?.chapters.isEmpty == true {
-            ContentUnavailableView {
+            EmptyStateView {
                 Label("noContentAvailable", image: "custom.list.bullet.slash")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -598,8 +598,25 @@ struct MangaDetailsScreen: View {
         }
     }
 
+    @ViewBuilder private var standardLayout: some View {
+        if horizontalSizeClass == .regular {
+            GeometryReader { geometry in
+                let infoWidth = max(400, geometry.size.width / 3)
+                let chaptersWidth = max(0, geometry.size.width - infoWidth)
+
+                HStack(spacing: 0) {
+                    info.frame(minWidth: 400).frame(width: infoWidth)
+                    chaptersPane.frame(width: chaptersWidth)
+                }
+            }
+        } else {
+            info
+        }
+    }
+
     var body: some View {
         Group {
+            #if compiler(>=6.4)
             if #available(iOS 27.1, *), isDuo {
                 ArrangementView {
                     info.padding(.trailing, isChaptersPaneVisible ? 12 : 0)
@@ -613,24 +630,15 @@ struct MangaDetailsScreen: View {
                 }
                 .arrangementViewStyle(.split.axes(.horizontal))
                 .background(Color(.systemGroupedBackground).ignoresSafeArea())
-                .onChange(of: isChaptersPaneVisible) { _, isVisible in
+                .onValueChange(of: isChaptersPaneVisible) { _, isVisible in
                     if isVisible { showingChaptersModal = false }
                 }
-            } else if horizontalSizeClass == .regular {
-                GeometryReader { geometry in
-                    let infoWidth = max(400, geometry.size.width / 3)
-                    let chaptersWidth = max(0, geometry.size.width - infoWidth)
-
-                    HStack(spacing: 0) {
-                        info.frame(minWidth: 400).frame(width: infoWidth)
-                        chaptersPane.frame(width: chaptersWidth)
-                    }
-                }
-            } else {
-                info
-            }
+            } else { standardLayout }
+            #else
+            standardLayout
+            #endif
         }
-        .listSectionSpacing(0).navigationBarTitleDisplayMode(.inline)
+        .zeroListSectionSpacing().navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showingChaptersModal) { [mangaData, selectedChapterGroupIndex] in
             if let mangaData = mangaData, let selectedChapterGroupIndex = selectedChapterGroupIndex
             {
@@ -710,7 +718,7 @@ struct MangaDetailsScreen: View {
                         ? { openDownloadAfterExport = true } : nil)
             }
         }
-        .navigationDestination(item: $readerRoute) { params in
+        .itemDestination(item: $readerRoute) { params in
             ReaderScreen(
                 plugin: params.plugin, manga: params.manga, downloadManga: params.downloadManga,
                 usesDownloadedMetadata: params.usesDownloadedMetadata,
@@ -834,12 +842,12 @@ struct MangaDetailsScreen: View {
         }
         .onReceive(LibraryService.shared.objectWillChange) { updateLibraryItem() }
         .onReceive(ProgressService.shared.objectWillChange) { updateProgress() }
-        .onChange(of: selectedLanguage) {
+        .onValueChange(of: selectedLanguage) {
             selectedChapterGroupIndex = nil
             showingChaptersModal = false
             updateSelectedChapterGroup()
         }
-        .onChange(of: showsAllChapterGroups) {
+        .onValueChange(of: showsAllChapterGroups) {
             showingChaptersModal = false
             updateSelectedChapterGroup()
         }

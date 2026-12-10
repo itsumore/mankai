@@ -26,8 +26,8 @@ struct SearchScreen: View {
             }
             .padding()
         }
-        .scrollClipDisabled()
-        .navigationDestination(item: $readerRoute) { route in
+        .adaptiveScrollClipDisabled()
+        .itemDestination(item: $readerRoute) { route in
             ReaderScreen(
                 plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                 usesDownloadedMetadata: route.usesDownloadedMetadata,
@@ -36,7 +36,7 @@ struct SearchScreen: View {
         }
         .overlay {
             if plugins.isEmpty {
-                ContentUnavailableView(
+                EmptyStateView(
                     "noSourceAvailable", systemImage: "puzzlepiece.extension",
                     description: Text("noSourceAvailableDescription"))
             }
@@ -44,7 +44,7 @@ struct SearchScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitleWithSubtitle(title: Text("search"), subtitle: Text(query))
         .onAppear { updatePlugins() }.onReceive(pluginService.objectWillChange) { updatePlugins() }
-        .onChange(of: hideBuiltInPlugins) { updatePlugins() }
+        .onValueChange(of: hideBuiltInPlugins) { updatePlugins() }
     }
 
     private func updatePlugins() {

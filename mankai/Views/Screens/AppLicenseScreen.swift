@@ -28,7 +28,7 @@ struct AppLicenseScreen: View {
                 }
                 .background(Color(.systemGroupedBackground))
             } else {
-                ContentUnavailableView(
+                EmptyStateView(
                     "licenseUnavailable", systemImage: "doc.text.magnifyingglass")
             }
         }

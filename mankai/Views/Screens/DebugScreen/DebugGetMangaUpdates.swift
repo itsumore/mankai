@@ -18,7 +18,7 @@ struct DebugGetMangaUpdates: View {
             if !plugin.supports(.mangaUpdates) {
                 DebugMethodNotSupported()
             } else if manga.latestChapter == nil {
-                ContentUnavailableView {
+                EmptyStateView {
                     Label {
                         Text("latestChapterRequired")
                     } icon: {

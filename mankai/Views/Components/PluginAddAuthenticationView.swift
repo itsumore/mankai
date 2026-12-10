@@ -36,7 +36,7 @@ extension View {
         _ authentication: Binding<AddedSourceAuthentication?>,
         onAdd: @escaping @MainActor (Plugin) -> Void
     ) -> some View {
-        navigationDestination(item: authentication) { source in
+        itemDestination(item: authentication) { source in
             PluginAddAuthenticationView(source: source) { keep in
                 authentication.wrappedValue = nil
                 if keep, source.isInstalled { onAdd(source.installed) }
@@ -168,7 +168,7 @@ private struct PluginAddAuthenticationView: View {
             guard source.isInstalled else { throw MankaiErrorCode.browseInvalidPlugin.makeError() }
 
             if isWeb {
-                let login = try plugin.webLogin(save: source.save)
+                let login = try plugin.webLogin(save: { try source.save() })
                 presentWebLogin(
                     .init(
                         login: login, onAuthenticated: { onComplete(true) },
@@ -180,7 +180,7 @@ private struct PluginAddAuthenticationView: View {
                         }))
             } else {
                 try await plugin.login(
-                    identifier: identifier, password: password, save: source.save)
+                    identifier: identifier, password: password, save: { try source.save() })
                 try Task.checkCancellation()
                 onComplete(true)
             }

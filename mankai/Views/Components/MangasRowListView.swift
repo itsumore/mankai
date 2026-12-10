@@ -46,7 +46,7 @@ struct MangasRowListView: View {
             if let errorMessage {
                 let title: LocalizedStringKey =
                     query == nil ? "failedToLoadMangas" : "failedToSearchManga"
-                ContentUnavailableView(
+                EmptyStateView(
                     title, systemImage: "exclamationmark.triangle", description: Text(errorMessage))
             }
 
@@ -64,15 +64,15 @@ struct MangasRowListView: View {
                         }
                     }
                 }
-                .scrollClipDisabled().frame(minHeight: horizontalSizeClass == .regular ? 240 : 200)
+                .adaptiveScrollClipDisabled().frame(minHeight: horizontalSizeClass == .regular ? 240 : 200)
             } else if errorMessage == nil {
                 Group {
                     if mangas == nil {
                         ProgressView()
                     } else if query == nil {
-                        ContentUnavailableView("noMangasAvailable", systemImage: "tray")
+                        EmptyStateView("noMangasAvailable", systemImage: "tray")
                     } else {
-                        ContentUnavailableView(
+                        EmptyStateView(
                             "noResultsFound", systemImage: "magnifyingglass",
                             description: Text("noResultsFoundDescription"))
                     }

@@ -117,7 +117,7 @@ final class MonochromeToneImageProcessor: ImageProcessor, @unchecked Sendable {
 
     func process(image: CIImage, pointSize: CGSize) async throws -> CIImage {
         try Task.checkCancellation()
-        let (color, strength) = await MainActor.run { (color, strength) }
+        let (color, strength) = await MainActor.run { (self.color, self.strength) }
         guard let tone = RGB(hex: color), strength.isFinite, (0...1).contains(strength) else {
             throw MankaiErrorCode.imageProcessingInvalidConfiguration.makeError()
         }

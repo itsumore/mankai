@@ -67,10 +67,7 @@ struct MangaCoverView: View {
             Text(tag).font(.caption).fontWeight(.semibold).foregroundColor(.white)
                 .padding(.horizontal, 12).padding(.vertical, 4)
                 .background(
-                    UnevenRoundedRectangle(
-                        topLeadingRadius: effectiveCornerRadius, bottomLeadingRadius: 0,
-                        bottomTrailingRadius: effectiveCornerRadius, topTrailingRadius: 0
-                    )
+                    TagCorners(radius: effectiveCornerRadius)
                     .fill(color.opacity(0.8)))
         }
     }
@@ -134,5 +131,16 @@ struct MangaCoverView: View {
         }
 
         return UIImage(cgImage: cgImage)
+    }
+}
+
+private struct TagCorners: Shape {
+    let radius: CGFloat
+    @Environment(\.layoutDirection) private var direction
+
+    func path(in rect: CGRect) -> Path {
+        let corners: UIRectCorner = direction == .leftToRight ? [.topLeft, .bottomRight] : [.topRight, .bottomLeft]
+        return Path(UIBezierPath(roundedRect: rect, byRoundingCorners: corners,
+                                 cornerRadii: CGSize(width: radius, height: radius)).cgPath)
     }
 }

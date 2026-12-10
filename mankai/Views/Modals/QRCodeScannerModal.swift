@@ -52,7 +52,7 @@ struct QRCodeScannerModal: View {
                     }
                 }
             } else if let errorMessage {
-                ContentUnavailableView {
+                EmptyStateView {
                     Label("scanQRCode", systemImage: "qrcode.viewfinder")
                 } description: {
                     Text(errorMessage)
@@ -142,7 +142,7 @@ struct QRCodeScannerModal: View {
             Text(photoErrorMessage ?? "")
         }
         .photosPicker(isPresented: $showPhotoPicker, selection: $selectedPhoto, matching: .images)
-        .onChange(of: showPhotoPicker) { _, isPresented in
+        .onValueChange(of: showPhotoPicker) { _, isPresented in
             if !isPresented, selectedPhoto == nil { Task { await prepareCamera() } }
         }
         .task(id: showPhotoPicker ? nil : selectedPhoto) {
@@ -154,7 +154,7 @@ struct QRCodeScannerModal: View {
             didScanCode = false
             if useManualInput { isInputFocused = true } else { await prepareCamera() }
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onValueChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await prepareCamera() } } else { isScanning = false }
         }
         .onDisappear {

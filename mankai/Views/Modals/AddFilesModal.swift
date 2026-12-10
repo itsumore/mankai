@@ -305,7 +305,7 @@ struct AddFilesModal: View {
     private var shareSelection: some View {
         List {
             if shares.isEmpty {
-                ContentUnavailableView(
+                EmptyStateView(
                     "noSmbShares", systemImage: "externaldrive.badge.xmark",
                     description: Text("noSmbSharesDescription"))
             } else {
@@ -353,7 +353,7 @@ struct AddFilesModal: View {
     private var exportSelection: some View {
         List {
             if exports.isEmpty {
-                ContentUnavailableView(
+                EmptyStateView(
                     "noNfsExports", systemImage: "externaldrive.badge.xmark",
                     description: Text("noNfsExportsDescription"))
             } else {

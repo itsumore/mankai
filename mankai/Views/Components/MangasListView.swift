@@ -91,26 +91,26 @@ struct MangasListView: View {
             }
             .padding()
         } else if isLoading || errorMessage != nil || emptyState != nil {
-            statusView.frame(maxWidth: .infinity).containerRelativeFrame(.vertical)
+            statusView.frame(maxWidth: .infinity).fillEmptyViewport()
         }
     }
 
     @ViewBuilder private var statusView: some View {
         if let errorMessage {
-            ContentUnavailableView(
+            EmptyStateView(
                 errorTitle, systemImage: "exclamationmark.triangle", description: Text(errorMessage)
             )
         } else if isLoading {
             ProgressView().padding()
         } else if let emptyState {
             switch emptyState { case .noMangaAvailable:
-                ContentUnavailableView("noMangasAvailable", systemImage: "tray")
+                EmptyStateView("noMangasAvailable", systemImage: "tray")
                 case .noResults:
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noResultsFound", systemImage: "magnifyingglass",
                         description: Text("noResultsFoundDescription"))
                 case .noSavedManga:
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noSavedManga", systemImage: "bookmark.slash",
                         description: Text("noSavedMangaDescription"))
             }

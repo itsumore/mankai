@@ -131,7 +131,7 @@ struct HomeTab: View {
                     emptyState: !isDownloadsMode && library.orders.isEmpty
                         ? .noSavedManga : .noResults, onRead: { readerRoute = $0 })
             }
-            .scrollBounceBehavior(.always, axes: .vertical)
+            .alwaysBounceVertically()
             .refreshable {
                 if isDownloadsMode { await reloadDownloads() } else { await performUpdate() }
             }
@@ -175,8 +175,8 @@ struct HomeTab: View {
                     ? LocalizedStringKey("searchDownloadedManga")
                     : LocalizedStringKey("searchSavedManga")
             )
-            .onChange(of: searchText) { filterManga() }.onChange(of: status) { filterManga() }
-            .onChange(of: dataSource) {
+            .onValueChange(of: searchText) { filterManga() }.onValueChange(of: status) { filterManga() }
+            .onValueChange(of: dataSource) {
                 Task { if isDownloadsMode { await reloadDownloads() } else { updateLibrary() } }
             }
             .onAppear {
@@ -199,7 +199,7 @@ struct HomeTab: View {
                 if !isDownloadsMode { applySnapshotChange(change) }
             }
             .onReceive(ProgressService.shared.changes) { change in applyProgressChange(change) }
-            .onChange(of: mangaLanguageService.languages) { filterManga() }
+            .onValueChange(of: mangaLanguageService.languages) { filterManga() }
             .onReceive(
                 NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)
             ) { _ in checkInternetAndPrompt() }
@@ -221,14 +221,14 @@ struct HomeTab: View {
                     showingDownloads = false
                 }
             }
-            .navigationDestination(item: $readerRoute) { route in
+            .itemDestination(item: $readerRoute) { route in
                 ReaderScreen(
                     plugin: route.plugin, manga: route.manga, downloadManga: route.downloadManga,
                     usesDownloadedMetadata: route.usesDownloadedMetadata,
                     chapterGroupIndex: route.chapterGroupIndex, chapter: route.chapter,
                     initialPage: route.initialPage)
             }
-            .navigationDestination(item: $mangaDetailsRoute) { route in
+            .itemDestination(item: $mangaDetailsRoute) { route in
                 MangaDetailsScreen(plugin: route.plugin, manga: route.manga).id(route.id)
             }
             .alert("noInternetConnection", isPresented: $showNoInternetAlert) {
@@ -271,7 +271,7 @@ struct HomeTab: View {
                     filterManga()
                 })
         )
-        .menuActionDismissBehavior(.disabled)
+        .keepMenuOpen()
     }
 
     private func updateLibrary() {

@@ -155,11 +155,15 @@ private struct ReaderSystemBarsModifier: ViewModifier {
             content.toolbar(isChromeVisible ? .automatic : .hidden, for: .navigationBar)
             .persistentSystemOverlays(hideSystemBars ? .hidden : .automatic)
 
+        #if compiler(>=6.4)
         if #available(iOS 27.1, *), isDuo && fullscreenDisplay {
             readerContent.toolbarVisibility(hideSystemBars ? .hidden : .automatic, for: .statusBar)
         } else {
             readerContent.statusBarHidden(hideSystemBars)
         }
+        #else
+        readerContent.statusBarHidden(hideSystemBars)
+        #endif
     }
 }
 
@@ -169,7 +173,7 @@ private struct ReaderCoverSceneAccessoryModifier: ViewModifier {
     let plugin: Plugin
 
     @ViewBuilder func body(content: Content) -> some View {
-        #if targetEnvironment(macCatalyst)
+        #if targetEnvironment(macCatalyst) || compiler(<6.4)
             content
         #else
             if #available(iOS 27.0, *) {
@@ -615,10 +619,10 @@ struct ReaderScreen: View {
         .task(id: chapterLoadKey) { await loadChapter(for: chapterLoadKey) }
         .task(id: adjacencyKey) { await updateAdjacencyScores(for: adjacencyKey) }
         .task(id: saveRequestGeneration) { await performScheduledSave() }
-        .onChange(of: fullscreenDisplay) { _, _ in
+        .onValueChange(of: fullscreenDisplay) { _, _ in
             if readerType == .continuous { scheduleCurrentPageNavigationCommand() }
         }
-        .onChange(of: groupingKey) { oldValue, _ in
+        .onValueChange(of: groupingKey) { oldValue, _ in
             if oldValue.readingDirection != readingDirection {
                 checkedPairs.removeAll()
                 adjacencyScores.removeAll()

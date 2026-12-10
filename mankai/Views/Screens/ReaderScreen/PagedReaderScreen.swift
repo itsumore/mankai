@@ -85,7 +85,7 @@ private final class OverscrollHostingController: UIHostingController<OverscrollV
     init(pagePosition: Int, rootView: OverscrollView) {
         self.pagePosition = pagePosition
         super.init(rootView: rootView)
-        safeAreaRegions = []
+        if #available(iOS 16.4, *) { safeAreaRegions = [] }
     }
 
     @available(*, unavailable) required init?(coder _: NSCoder) {

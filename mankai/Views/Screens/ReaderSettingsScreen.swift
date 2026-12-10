@@ -115,7 +115,7 @@ struct ReaderSettingsScreen: View {
             }
         }
         .navigationTitle("reader").navigationBarTitleDisplayMode(.inline)
-        .onChange(of: smartGrouping) { _, isEnabled in
+        .onValueChange(of: smartGrouping) { _, isEnabled in
             guard !isEnabled else { return }
 
             Task { await SmartGrouping.shared.unloadImmediately() }

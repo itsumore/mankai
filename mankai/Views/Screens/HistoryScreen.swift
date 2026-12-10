@@ -31,7 +31,7 @@ struct HistoryScreen: View {
         NavigationStack {
             Group {
                 if progressEntries.isEmpty && !isLoading {
-                    ContentUnavailableView(
+                    EmptyStateView(
                         "noHistory", systemImage: "clock.badge.xmark",
                         description: Text("noHistoryDescription"))
                 } else {
@@ -162,7 +162,7 @@ struct HistoryItemView: View {
                     if let manga = manga, let plugin = plugin {
                         MangaDetailsScreen(plugin: plugin, manga: manga)
                     } else {
-                        ContentUnavailableView {
+                        EmptyStateView {
                             Label("somethingWentWrong", systemImage: "exclamationmark.circle")
                         } description: {
                             Text("failedToLoadMangaDetails")
